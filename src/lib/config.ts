@@ -100,6 +100,7 @@ export const appConfig = {
       url: "",
     },
   },
+  extraLinks: [],
 } as const;
 
 export default appConfig;

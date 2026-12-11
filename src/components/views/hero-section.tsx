@@ -3,6 +3,8 @@ import { motion } from "framer-motion";
 import { DocumentFlowAnimation } from "./document-animation";
 import systemConfig from "@/lib/config";
 
+const extraLinks: readonly { label: string; url: string }[] = systemConfig.extraLinks;
+
 export function HeroSection() {
   return (
     <section className="relative min-h-screen flex items-center overflow-hidden">
@@ -56,6 +58,13 @@ export function HeroSection() {
               <a href={systemConfig.services.seguimiento.url} target="_blank" className="px-8 py-4 backdrop-blur-sm border text-accent-foreground font-semibold rounded-2xl hover:bg-card/80 transition-all duration-300">
                 Seguimiento SGD
               </a>
+
+              {/* Botones propios de la entidad (landing.extraLinks de entity.yml) */}
+              {extraLinks.map((link) => (
+                <a key={link.url} href={link.url} target="_blank" rel="noopener noreferrer" className="px-8 py-4 backdrop-blur-sm border text-accent-foreground font-semibold rounded-2xl hover:bg-card/80 transition-all duration-300">
+                  {link.label}
+                </a>
+              ))}
             </div>
 
             {/* Trust Indicators */}
